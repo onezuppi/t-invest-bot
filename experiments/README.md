@@ -1,17 +1,19 @@
-# Experiment Results
+# Результаты экспериментов
 
-Emulator runs in [results.jsonl](results.jsonl). A signal from bar `t` fills at the open of bar `t+1` with a 4 bps half-spread. Each record contains the SHA-256 of its input CSV. The CSV files are not published.
+**Русский** | [English](README.en.md)
 
-## Read this first
+Прогоны эмулятора записаны в [results.jsonl](results.jsonl). Сигнал на свече `t` исполняется по цене открытия свечи `t+1`, половина спреда равна 4 б.п. В каждой записи есть SHA-256 исходного CSV. Сами CSV не опубликованы.
 
-The records cover one favourable 90-day window (2026-09-17 to 2026-12-16). They are not evidence of a lasting edge:
+## Сначала прочитайте это
 
-- **The long history is much worse.** On hourly BTCUSDT candles for 2021-2026, `b4_34_none` with the 2.5x live settings returned about **+13.8% in total with a 54.6% maximum drawdown**. This run included a 5.07 bps overnight fee. The years 2021, 2023, and 2025 were negative. It used a separate research script that is not in this repository.
-- **The data is not out-of-sample.** The strategies were developed on the same SPB data.
-- **Costs are incomplete.** The records do not include overnight fees, broker commission, or the small drift-correction orders of the live bot.
-- **The kill-switch is not modelled.** With the default 5% daily-loss limit and no manual reset, the 2.5x run drops from +75.63% to +35.19%: the bot stops on 2026-11-23.
+Записи охватывают один удачный период в 90 дней (с 2026-09-17 по 2026-12-16). Они не доказывают, что у стратегии есть устойчивое преимущество:
 
-## Append a run
+- **На длинной истории результат намного хуже.** На часовых свечах BTCUSDT за 2021-2026 годы `b4_34_none` с рабочим плечом 2.5 дала около **+13.8% за весь срок при максимальной просадке 54.6%**. В расчет входила плата за перенос через ночь 5.07 б.п. Годы 2021, 2023 и 2025 были убыточными. Расчет сделан отдельным исследовательским скриптом, которого нет в этом репозитории.
+- **Это не независимая проверка.** Стратегии разрабатывались на тех же данных SPB.
+- **Учтены не все издержки.** В записях нет платы за перенос через ночь, комиссии брокера и мелких корректирующих заявок, которые бот выставляет в режиме live.
+- **Kill-switch не моделируется.** С лимитом дневного убытка 5% по умолчанию и без ручного сброса результат с плечом 2.5 падает с +75.63% до +35.19%: бот останавливается 2026-11-23.
+
+## Как добавить прогон
 
 ```bash
 python -m t_invest_bot.emulator --csv <1h.csv> --strategy b4_34_none --leverage 2.5 --days 90 --summary-out experiments/results.jsonl --verdict "notes"
