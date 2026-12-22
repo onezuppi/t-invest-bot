@@ -1,0 +1,23 @@
+services:
+  t-invest-bot:
+    image: t-invest-bot:latest
+    build: .
+    container_name: t-invest-bot
+    env_file:
+      - .env
+    restart: unless-stopped
+    stop_grace_period: 30s
+    mem_limit: 256m
+    volumes:
+      - ./state:/app/state
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import os,time,sys; p='/app/state/heartbeat'; sys.exit(0 if os.path.exists(p) and time.time()-os.path.getmtime(p)<180 else 1)\""]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

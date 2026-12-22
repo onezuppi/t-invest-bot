@@ -1,0 +1,12 @@
+.venv/
+.env
+*.env
+!.env.example
+state/
+tests/
+__pycache__/
+*.pyc
+*.egg-info/
+.git/
+certs/*
+!certs/russian_trusted_root_ca.pem

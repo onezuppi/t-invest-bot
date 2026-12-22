@@ -1,0 +1,5 @@
+# Official T-Investments SDK. It is published only on the T-Bank index, not on PyPI.
+# Install with --no-deps so this index is never mixed with PyPI (dependency confusion).
+--index-url https://opensource.tbank.ru/api/v4/projects/238/packages/pypi/simple
+--require-hashes
+t-tech-investments==1.55.1 --hash=sha256:5264432718d17b87cb414f164d5c5e33c26cfd024d260e32042aebb465789179
